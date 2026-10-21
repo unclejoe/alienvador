@@ -56,7 +56,7 @@ help:
 	@echo "Online-deps targets (local Octop source + PyPI harness components):"
 	@echo "  install-online   Create .venv-online: Octop editable + harness-* from PyPI"
 	@echo "  test-online      pytest against .venv-online (not live)"
-	@echo "  run-online       Start octop run from .venv-online"
+	@echo "  run-online       Start ali run from .venv-online"
 	@echo ""
 	@echo "Quality targets (ship bar):"
 	@echo "  all              format-all + lint + typecheck + test (backend lint/typecheck/test)"
@@ -156,7 +156,7 @@ publish-test:
 
 # ─── Development ─────────────────────────────────────────────────────────────
 
-DEV_BACKEND := $(RUN) watchfiles --filter python "octop run" src/octop
+DEV_BACKEND := $(RUN) watchfiles --filter python "ali run" src/octop
 
 .PHONY: dev
 dev:
@@ -196,7 +196,7 @@ test-online:
 
 .PHONY: run-online
 run-online:
-	$(PY_ONLINE)/octop run
+	$(PY_ONLINE)/ali run
 
 # ─── Quality (backend) ───────────────────────────────────────────────────────
 

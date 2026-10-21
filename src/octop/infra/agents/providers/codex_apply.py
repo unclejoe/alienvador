@@ -1,4 +1,4 @@
-"""Apply Sign in with ChatGPT credentials to the Octop provider store."""
+"""Apply Sign in with ChatGPT credentials to the Alienvador provider store."""
 
 from __future__ import annotations
 

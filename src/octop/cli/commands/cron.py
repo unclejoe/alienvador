@@ -113,7 +113,7 @@ def create_job(
     except ValueError as exc:
         raise click.ClickException(str(exc)) from exc
     click.echo(_json.dumps(row, indent=2))
-    click.echo("hint: restart `octop run` to load new cron jobs into the running server.")
+    click.echo("hint: restart `ali run` to load new cron jobs into the running server.")
 
 
 @cron.command("delete")

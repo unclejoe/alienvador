@@ -27,7 +27,7 @@ import {
 
 type CronJob = CronJobSpecOutput;
 
-/** Octop-aligned form values for create / edit drawer. */
+/** Alienvador-aligned form values for create / edit drawer. */
 export interface CronJobFormValues {
   id?: string;
   name: string;

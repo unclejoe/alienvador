@@ -123,7 +123,7 @@ export interface EffectiveMemoryExtractConfig {
 }
 
 export interface ExtractConfig {
-  /** Missing on older Octop API processes; absence keeps the historical enabled default. */
+  /** Missing on older Alienvador API processes; absence keeps the historical enabled default. */
   memory_enabled?: boolean;
   extract_on_session_end: boolean;
   extract_trigger_mode: ExtractTriggerMode;
