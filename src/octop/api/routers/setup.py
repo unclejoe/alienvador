@@ -12,7 +12,7 @@ from fastapi import APIRouter, Depends, Header, Request
 from pydantic import BaseModel, Field
 
 from octop.api.deps import get_server, require_database, resolve_user_from_token, sign_token
-from octop.infra.agents.providers.presets import load_provider_presets
+from octop.infra.agents.providers.presets import load_local_provider_presets
 from octop.infra.agents.providers.probe import make_probe_provider_row, probe_provider_row
 from octop.infra.desktop import desktop_shell_enabled
 from octop.infra.errors import ErrorCode, OctopError
@@ -290,9 +290,9 @@ async def setup_presets(
     request: Request,
     server: Any = Depends(get_server),
 ) -> list[dict[str, Any]]:
-    """Built-in LLM provider templates for the setup wizard while setup is active."""
+    """Local preset providers (Ollama / ONNX) for the setup wizard while setup is active."""
     _enforce_wizard_token_phase(request, server)
-    return load_provider_presets()
+    return load_local_provider_presets()
 
 
 @router.get("/setup/validate-token", summary="Check wizard session token")

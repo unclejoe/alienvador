@@ -4,7 +4,6 @@ import EnvironmentsPage from "../Environments";
 import { ObservabilitySettingsPanel } from "../Observability";
 import BackupRestorePanel from "../BackupRestore";
 import { HttpsSettingsPanel } from "../HttpsSettings";
-import UpdateConfig from "./UpdateConfig";
 import CaptchaSettingsPanel from "./CaptchaSettings";
 import WebauthnSettingsPanel from "./WebauthnSettings";
 import AppConfigPanel from "./AppConfigPanel";
@@ -21,7 +20,6 @@ type TabKey =
   | "observability"
   | "backup"
   | "https"
-  | "updates"
   | "captcha"
   | "webauthn"
   | "themes"
@@ -36,7 +34,6 @@ const TABS: TabBarItem<TabKey>[] = [
   { key: "webauthn", labelKey: "nav.passkeys" },
   { key: "themes", labelKey: "nav.frontendThemes" },
   { key: "config", labelKey: "adminAppConfig.title" },
-  { key: "updates", labelKey: "nav.checkUpdates" },
 ];
 
 function parseTab(raw: string | null): TabKey {
@@ -44,7 +41,6 @@ function parseTab(raw: string | null): TabKey {
     raw === "observability" ||
     raw === "backup" ||
     raw === "https" ||
-    raw === "updates" ||
     raw === "captcha" ||
     raw === "webauthn" ||
     raw === "themes" ||
@@ -85,8 +81,6 @@ export default function AdvancedSettingsPage() {
         return <BackupRestorePanel />;
       case "https":
         return <HttpsSettingsPanel />;
-      case "updates":
-        return <UpdateConfig />;
       case "captcha":
         return <CaptchaSettingsPanel />;
       case "webauthn":
