@@ -455,7 +455,7 @@ def build_app(server: OctopServer) -> FastAPI:
     for _name, configure in extension_hooks("configure_app"):
         configure(app, server)
 
-    # 记忆 MCP 服务在独立的 octop-memory 服务里；Octop 只提供管理代理与专家绑定。
+    # 记忆 MCP 服务在独立的 octop-memory 服务里；Alienvador 只提供管理代理与专家绑定。
 
     if enable_api_docs:
 

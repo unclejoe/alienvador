@@ -1,4 +1,4 @@
-"""Manage shared Memory credentials through the existing Octop token API."""
+"""Manage shared Memory credentials through the existing Alienvador token API."""
 
 from __future__ import annotations
 

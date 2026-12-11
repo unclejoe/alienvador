@@ -177,7 +177,7 @@ def _on_status_change(info: dict[str, Any]) -> None:
 def register_feishu_app(*, avatar_url: str = "", greeting: str = "") -> dict[str, Any]:
     """Run ``lark.register_app`` and return finish data (app_id / app_secret / …)."""
     avatar = avatar_url.strip()
-    # The installer's open_id is returned to Octop. The expert writes the
+    # The installer's open_id is returned to Alienvador. The expert writes the
     # introduction after the channel is saved, so this process does not send one.
     del greeting
     app_preset: dict[str, Any] = {"desc": str(_pcfg("app_desc"))}

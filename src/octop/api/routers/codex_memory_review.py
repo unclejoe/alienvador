@@ -47,7 +47,7 @@ def terminal_config(
 
 @router.post(
     "/memory-mcp/codex-review",
-    summary="Review a captured Codex turn using the selected Octop model",
+    summary="Review a captured Codex turn using the selected Alienvador model",
 )
 async def review(
     body: ReviewTurn, token: str = Depends(_memory_token), server: Any = Depends(get_server)

@@ -54,7 +54,7 @@ def _print_report(report: SqliteCheckReport) -> None:
     "--reset",
     is_flag=True,
     default=False,
-    help="Archive damaged databases and remove them so Octop recreates clean files.",
+    help="Archive damaged databases and remove them so Alienvador recreates clean files.",
 )
 @click.option(
     "-y",
@@ -104,8 +104,8 @@ def _check_databases(full: bool, target_path: Path | None) -> None:
         if corrupt:
             click.echo(
                 f"\nFound {len(corrupt)} corrupted database(s). "
-                "Stop Octop first, then run `octop doctor db --fix` "
-                "(or `octop doctor db --fix --path <path>`)."
+                "Stop Alienvador first, then run `ali doctor db --fix` "
+                "(or `ali doctor db --fix --path <path>`)."
             )
         else:
             click.echo(f"\nAll {len(reports)} SQLite database(s) passed integrity check.")
@@ -137,7 +137,7 @@ def _fix_databases(target_path: Path | None, reset: bool, yes: bool) -> None:
     if not yes:
         action = "archive and reset" if reset else "back up and fix"
         prompt = (
-            f"Make sure the Octop server is stopped before modifying SQLite files.\n"
+            f"Make sure the Alienvador server is stopped before modifying SQLite files.\n"
             f"Proceed to {action} {len(targets)} database file(s)?"
         )
         if not click.confirm(prompt, default=False):

@@ -304,18 +304,18 @@ is omitted. `create` always needs the remote password: pass
 
 ## `ali channel`
 
-Use `octop channel kinds` to discover available types, including installed channel
+Use `ali channel kinds` to discover available types, including installed channel
 plugins. `list` shows the saved channels of one agent. The CLI and dashboard
 share the built-in form fields and defaults in
 `src/octop/infra/gateway/channels/catalog.json`.
 
 ```bash
-octop --json channel kinds
-octop channel describe telegram
-octop --agent AGENT_ID channel config --kind telegram
-octop --agent AGENT_ID channel list
-octop --agent AGENT_ID channel get CHANNEL_ID
-octop --agent AGENT_ID channel config --channel-id CHANNEL_ID
+ali --json channel kinds
+ali channel describe telegram
+ali --agent AGENT_ID channel config --kind telegram
+ali --agent AGENT_ID channel list
+ali --agent AGENT_ID channel get CHANNEL_ID
+ali --agent AGENT_ID channel config --channel-id CHANNEL_ID
 ```
 
 | Built-in kind | Manual credentials | QR binding |
@@ -331,7 +331,7 @@ octop --agent AGENT_ID channel config --channel-id CHANNEL_ID
 | `xiaoyi` | `ak`, `sk`, `agent_id` | — |
 | `mqtt` | `host` | — |
 
-Run `octop --agent AGENT_ID channel bind dingtalk` to start a scan. Pass
+Run `ali --agent AGENT_ID channel bind dingtalk` to start a scan. Pass
 `--channel-id CHANNEL_ID` to rebind an existing channel of the same kind.
 DingTalk checks the connection before saving. The interactive `config` wizard
 also offers manual entry, display settings, QQ group permissions, and an
@@ -341,12 +341,12 @@ Use `--config -` to read a JSON object from standard input and keep credentials
 out of shell history. The following examples assume a private local JSON file.
 
 ```bash
-octop --agent AGENT_ID channel probe --kind mqtt --config - < mqtt.json
-octop --agent AGENT_ID channel create --kind mqtt --disabled --config - < mqtt.json
-octop --agent AGENT_ID channel patch CHANNEL_ID --config '{"port":8883}' --enabled
-octop --agent AGENT_ID channel test CHANNEL_ID
-octop --agent AGENT_ID channel status CHANNEL_ID
-octop --agent AGENT_ID channel delete CHANNEL_ID
+ali --agent AGENT_ID channel probe --kind mqtt --config - < mqtt.json
+ali --agent AGENT_ID channel create --kind mqtt --disabled --config - < mqtt.json
+ali --agent AGENT_ID channel patch CHANNEL_ID --config '{"port":8883}' --enabled
+ali --agent AGENT_ID channel test CHANNEL_ID
+ali --agent AGENT_ID channel status CHANNEL_ID
+ali --agent AGENT_ID channel delete CHANNEL_ID
 ```
 
 `patch` merges nested objects and replaces supplied arrays. Omitted credentials

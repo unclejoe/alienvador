@@ -45,7 +45,7 @@ class _ClsGroup(click.Group):
     envvar="OCTOP_SERVER_URL",
     default="http://127.0.0.1:8088",
     show_default=True,
-    help="Octop server URL. Pass this option explicitly to configure a running server.",
+    help="Alienvador server URL. Pass this option explicitly to configure a running server.",
 )
 @click.pass_context
 def cls_group(ctx: click.Context, server_url: str) -> None:

@@ -525,6 +525,7 @@ export default function Sidebar({
       <img
         src="/pwa-192.png"
         alt="Alienvador"
+        className={isRailCollapsed ? styles.brandMarkCollapsed : undefined}
         style={{
           height: isRailCollapsed ? 32 : 30,
           width: isRailCollapsed ? 32 : 30,

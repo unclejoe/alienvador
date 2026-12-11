@@ -360,7 +360,7 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 
 **Channel lifecycle & thread titles:**
 
-- Product-level channel flows (first-DM self-introduction in `infra/gateway/install_welcome.py`, QR scan watchers, DM binding) belong in `Octop` (`infra/gateway/`), never in `octop-gateway`.
+- Product-level channel flows (first-DM self-introduction in `infra/gateway/install_welcome.py`, QR scan watchers, DM binding) belong in `Alienvador` (`infra/gateway/`), never in `octop-gateway`.
 - Reuse the single first-message auto-title pipeline (`_schedule_auto_thread_title` in `infra/gateway/process/processor.py`) for initial greetings and user turns alike — do not stamp channel names or build a parallel title path.
 - Never call `gateway.run_in_session` from inside an inbound `MessageProcessor` turn that already holds the session worker lock; yield events on the active turn instead.
 

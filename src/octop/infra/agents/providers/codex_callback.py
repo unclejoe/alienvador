@@ -2,7 +2,7 @@
 
 Each authorization attempt binds a temporary HTTP server on ``127.0.0.1``
 (preferring port ``1455``, falling back to an OS-assigned port) serving
-``/auth/callback``. When Octop runs on a remote host where the browser's
+``/auth/callback``. When Alienvador runs on a remote host where the browser's
 loopback cannot reach the server, the same pending flow can also be completed
 by submitting the redirected callback URL to the admin API.
 """
@@ -48,9 +48,9 @@ def _redirect_response(location: str) -> bytes:
 def _callback_html(*, ok: bool, detail: str) -> bytes:
     title = "Signed in with ChatGPT" if ok else "Sign-in did not complete"
     body = (
-        "You can close this tab and return to Octop."
+        "You can close this tab and return to Alienvador."
         if ok
-        else html.escape(detail or "Return to Octop to see details and try again.")
+        else html.escape(detail or "Return to Alienvador to see details and try again.")
     )
     doc = (
         "<!doctype html><html><head><meta charset='utf-8'>"

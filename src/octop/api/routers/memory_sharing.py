@@ -1,6 +1,6 @@
-"""Memory sharing: connect Octop to a standalone octop-memory service.
+"""Memory sharing: connect Alienvador to a standalone octop-memory service.
 
-The MCP server, tokens and spaces live in ``octop-memory``. Octop keeps:
+The MCP server, tokens and spaces live in ``octop-memory``. Alienvador keeps:
 - a per-user, short-lived management session (from a one-time code),
 - the expert → space binding used by the memory panel.
 """
@@ -203,7 +203,7 @@ def disconnect(
 
 
 # ---------------------------------------------------------------------------
-# 终端接入：由 Octop 托管安装脚本
+# 终端接入：由 Alienvador 托管安装脚本
 #
 # 为什么不直接让用户从 raw.githubusercontent.com 拉（威胁模型 R1）：
 # ① 内网常常拉不到；② ``main`` 分支会漂移，装了什么无法复现。
@@ -259,7 +259,7 @@ exec sh -c "$installer" sh --url "$MEMORY_URL" "$@"
 @router.get(
     "/terminal/install.sh",
     response_class=PlainTextResponse,
-    summary="Octop-hosted terminal installer wrapper (read-only, no credentials)",
+    summary="Alienvador-hosted terminal installer wrapper (read-only, no credentials)",
 )
 def install_script(client_base: str = Depends(memory_client_base)) -> PlainTextResponse:
     # 只读：不签发 token、不写库（威胁模型 R7）
@@ -429,7 +429,7 @@ def _credential_for_space(
             return saved
 
     created = memory_sharing.create_token_in(
-        user_id, space_id, f"Octop expert {row.agent_id}", ["read", "write"]
+        user_id, space_id, f"Alienvador expert {row.agent_id}", ["read", "write"]
     )
     credential = ExpertBinding(
         space_id=space_id,

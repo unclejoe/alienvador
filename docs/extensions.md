@@ -1,7 +1,7 @@
 # Server extensions
 
-A product built on Octop can ship as its own Python package that depends on the
-`octop` wheel, instead of a fork that patches Octop's files. The package
+A product built on Alienvador can ship as its own Python package that depends on the
+`octop` wheel, instead of a fork that patches Alienvador's files. The package
 declares one entry point in the `octop.extensions` group:
 
 ```toml
@@ -9,7 +9,7 @@ declares one entry point in the `octop.extensions` group:
 my_product = "my_product.extension:extension"
 ```
 
-The entry point resolves to any object. Octop calls each of the hooks below
+The entry point resolves to any object. Alienvador calls each of the hooks below
 only if the object defines it.
 
 | Hook | When | Use it to |
@@ -17,7 +17,7 @@ only if the object defines it.
 | `async on_startup(server)` | End of runtime boot (database, agents, gateway, cron are up) | Start background tasks, warm caches |
 | `async on_shutdown(server)` | First step of `OctopServer.stop`, database still open | Stop background tasks |
 | `configure_app(app, server)` | In `build_app`, before the dashboard catch-all route | `app.include_router(...)`, exception handlers, static mounts |
-| `public_paths() -> PublicPaths` | First request | Name `/api/...` paths that skip the Octop JWT (`exact`, `prefixes`) and that stay reachable before setup creates the first user (`setup_exact`, `setup_prefixes`) |
+| `public_paths() -> PublicPaths` | First request | Name `/api/...` paths that skip the Alienvador JWT (`exact`, `prefixes`) and that stay reachable before setup creates the first user (`setup_exact`, `setup_prefixes`) |
 
 ```python
 # my_product/extension.py

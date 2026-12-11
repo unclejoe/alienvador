@@ -1,4 +1,4 @@
-"""Use an Octop user's selected model to review evidence from their Codex terminal."""
+"""Use an Alienvador user's selected model to review evidence from their Codex terminal."""
 
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def binding_key(token_id: str, space: str) -> str:
 
 def check_model(server: Any, user: Any, ref: str) -> None:
     if not server.app_runtime.agent_registry.providers.is_model_ref_usable(ref):
-        raise OctopError(ErrorCode.SLASH_BAD_ARGS, "Selected Octop model is unavailable")
+        raise OctopError(ErrorCode.SLASH_BAD_ARGS, "Selected Alienvador model is unavailable")
     GroupAccess(server.services.repos).assert_allowed(
         user_id=user.id,
         is_admin=user.is_admin,
@@ -191,7 +191,8 @@ def review_turn(
         saved = json.loads(settings.get(key) or "{}")
         if not saved.get("model"):
             raise OctopError(
-                ErrorCode.FORBIDDEN, "Choose an Octop extraction model for this Codex token first"
+                ErrorCode.FORBIDDEN,
+                "Choose an Alienvador extraction model for this Codex token first",
             )
         user = server.user_manager.get_by_id(saved["user_id"])
         if user is None or not user_has_permission(user, "memory"):

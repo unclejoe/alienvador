@@ -217,7 +217,7 @@ async def test_configure_show_test_both_modes(
     monkeypatch.setattr(cls, "_call_cls_action", cloud_call)
     monkeypatch.setattr(urllib.request, "urlopen", probe)
     incomplete = await run_cls("test", exit_code=1)
-    assert incomplete["otlp_ok"] is None and "octop cls config" in incomplete["error"]
+    assert incomplete["otlp_ok"] is None and "ali cls config" in incomplete["error"]
     flags = [
         "config",
         "--new",
