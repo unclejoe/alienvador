@@ -158,7 +158,7 @@ Notes:
   `client_max_body_size`). Agent workspace file upload, plugin ZIPs,
   and backup archives use separate limits and are not this setting.
 - `theme` selects the frontend served at `/` and by the desktop app.
-  `default` is the dashboard shipped with Octop. Custom themes live in
+  `default` is the dashboard shipped with Alienvador. Custom themes live in
   `~/.octop/themes/<id>/`. A missing or incompatible id is kept and `/`
   returns an error page; it does not fall back to `default`. Dashboard
   **Application Settings → Themes** is the admin UI. See [docs/themes.md](themes.md).

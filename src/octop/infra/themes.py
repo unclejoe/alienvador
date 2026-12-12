@@ -431,21 +431,21 @@ def build_theme_template_zip() -> bytes:
     """Build a ready-to-edit starter theme ZIP archive."""
     manifest = {
         "id": "theme-starter",
-        "name": "Octop Theme Starter",
+        "name": "Alienvador Theme Starter",
         "version": "1.0.0",
         "entry": "dist",
-        "author": "Octop",
-        "description": "Minimal starter theme template for Octop.",
+        "author": "Alienvador",
+        "description": "Minimal starter theme template for Alienvador.",
         "min_octop_version": "0.1.0",
         "preview": "preview.svg",
     }
-    preview_svg = render_theme_preview_svg("Octop Theme Starter", "theme-starter")
+    preview_svg = render_theme_preview_svg("Alienvador Theme Starter", "theme-starter")
     index_html = """<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Octop Theme Starter</title>
+  <title>Alienvador Theme Starter</title>
   <style>
     body { margin: 0; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b1020; color: #e2e8f0; }
     .card { max-width: 680px; margin: 24px auto; padding: 20px 24px; background: #131b33; border: 1px solid #263253; border-radius: 12px; }
@@ -454,7 +454,7 @@ def build_theme_template_zip() -> bytes:
 </head>
 <body>
   <main class="card">
-    <h1>Octop Theme Starter</h1>
+    <h1>Alienvador Theme Starter</h1>
     <p>Edit <code>theme.json</code> and <code>dist/index.html</code>, then zip and upload in Settings.</p>
     <pre id="health">Loading /api/health ...</pre>
   </main>
@@ -469,11 +469,11 @@ def build_theme_template_zip() -> bytes:
 </html>
 """
     readme = (
-        "# Octop Theme Starter\n\n"
+        "# Alienvador Theme Starter\n\n"
         "1. Update `id`, `name`, `version`, and `description` in `theme.json`.\n"
         "2. Replace `preview.svg` (or `preview.png`) with your own screenshot.\n"
         "3. Build your frontend into `dist/` (must contain `index.html`).\n"
-        "4. Zip this folder and upload it in Octop Settings -> Themes.\n"
+        "4. Zip this folder and upload it in Alienvador Settings -> Themes.\n"
     )
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -489,14 +489,14 @@ def builtin_theme_info(builtin_dashboard_dir: Path) -> ThemeInfo:
     has_index = (builtin_dashboard_dir / "index.html").is_file()
     return ThemeInfo(
         id=DEFAULT_THEME,
-        name="Octop Default",
+        name="Alienvador Default",
         version=OCTOP_VERSION,
         entry=".",
         builtin=True,
         valid=has_index,
         error=None if has_index else "built-in dashboard index.html not found",
-        author="Octop",
-        description="Built-in Octop web dashboard.",
+        author="Alienvador",
+        description="Built-in Alienvador web dashboard.",
         path=str(builtin_dashboard_dir),
         has_preview=True,
     )
@@ -639,7 +639,7 @@ def render_theme_error_html(theme_id: str, reason: str, config_path: Path) -> st
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Octop Theme Error</title>
+  <title>Alienvador Theme Error</title>
   <style>
     body {{
       margin: 0;
@@ -688,9 +688,9 @@ def render_theme_error_html(theme_id: str, reason: str, config_path: Path) -> st
     <div class="reason">{safe_reason}</div>
     <h2>How to recover</h2>
     <ul>
-      <li>Fix the theme files (ensure <code>theme.json</code> and its <code>entry/index.html</code> exist and match this Octop version).</li>
-      <li>Or edit <code>{safe_cfg}</code> and set <code>"theme": "default"</code>, then reload or restart Octop.</li>
-      <li>Or start Octop with the environment variable <code>OCTOP_THEME=default</code>.</li>
+      <li>Fix the theme files (ensure <code>theme.json</code> and its <code>entry/index.html</code> exist and match this Alienvador version).</li>
+      <li>Or edit <code>{safe_cfg}</code> and set <code>"theme": "default"</code>, then reload or restart Alienvador.</li>
+      <li>Or start Alienvador with the environment variable <code>OCTOP_THEME=default</code>.</li>
     </ul>
   </main>
 </body>

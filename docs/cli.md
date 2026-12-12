@@ -104,7 +104,7 @@ The wizard offers a new application, an existing Trace Topic ID, or a selection
 from the region's applications. The new-application flow reuses a matching name
 and access type on a repeat run. Binding a known Topic ID works with either a
 CLS API Key (`x-cls-apikey`, no CAM policy required) or push-only AK/SK
-credentials. Enabling CLS switches an active Langfuse backend to CLS when Octop applies
+credentials. Enabling CLS switches an active Langfuse backend to CLS when Alienvador applies
 the settings.
 
 For API Key authentication, pass `--cls-endpoint`, `--cls-topic-id`, and

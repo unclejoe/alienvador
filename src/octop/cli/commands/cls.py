@@ -303,7 +303,7 @@ def configure(
     internal: bool | None,
     mask_content: bool | None,
 ) -> None:
-    """Save CLS settings locally for the next Octop start. Omit the mode for the wizard."""
+    """Save CLS settings locally for the next Alienvador start. Omit the mode for the wizard."""
     if new_app and existing:
         raise click.UsageError(_msg("mode_conflict"))
     if new_app and topic_id is not None:
